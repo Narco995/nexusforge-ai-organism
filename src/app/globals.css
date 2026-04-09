@@ -1,0 +1,211 @@
+@import "tailwindcss";
+@import "tailwindcss/theme" theme(static);
+@import "tailwindcss/utilities";
+
+/* ── Custom Properties ─────────────────────────── */
+:root {
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-neon-cyan: #22d3ee;
+  --color-neon-violet: #a78bfa;
+  --color-neon-pink: #f472b6;
+  --color-neon-green: #34d399;
+  --color-glass-bg: rgba(9, 9, 11, 0.7);
+  --color-glass-border: rgba(63, 63, 70, 0.3);
+}
+
+/* ── Base ──────────────────────────────────────── */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(63, 63, 70, 0.5) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgba(63, 63, 70, 0.5);
+  border-radius: 3px;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background: #09090b;
+  min-height: 100dvh;
+  overflow: hidden;
+}
+
+::selection {
+  background: rgba(34, 211, 238, 0.2);
+  color: #22d3ee;
+}
+
+/* ── Glassmorphism ─────────────────────────────── */
+.glass {
+  background: var(--color-glass-bg);
+  backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--color-glass-border);
+}
+
+.glass-light {
+  background: rgba(24, 24, 27, 0.6);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(63, 63, 70, 0.2);
+}
+
+/* ── Neon Glow Effects ─────────────────────────── */
+.neon-cyan {
+  box-shadow: 0 0 20px rgba(34, 211, 238, 0.15),
+              0 0 60px rgba(34, 211, 238, 0.05);
+}
+
+.neon-violet {
+  box-shadow: 0 0 20px rgba(167, 139, 250, 0.15),
+              0 0 60px rgba(167, 139, 250, 0.05);
+}
+
+.text-glow-cyan {
+  text-shadow: 0 0 20px rgba(34, 211, 238, 0.5);
+}
+
+.text-glow-violet {
+  text-shadow: 0 0 20px rgba(167, 139, 250, 0.5);
+}
+
+/* ── Gradient Text ─────────────────────────────── */
+.gradient-text {
+  background: linear-gradient(135deg, #22d3ee, #a78bfa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-warm {
+  background: linear-gradient(135deg, #f472b6, #fb923c);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Animated Background ───────────────────────── */
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(63, 63, 70, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(63, 63, 70, 0.1) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.bg-radial-gradient {
+  background: radial-gradient(
+    ellipse 80% 50% at 50% -20%,
+    rgba(34, 211, 238, 0.08),
+    transparent
+  );
+}
+
+/* ── Pulse Animation ───────────────────────────── */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(34, 211, 238, 0.2); }
+  50% { box-shadow: 0 0 40px rgba(34, 211, 238, 0.4); }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* ── Code Blocks ───────────────────────────────── */
+pre {
+  background: #0c0c0e !important;
+  border: 1px solid #27272a;
+  border-radius: 12px;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+}
+
+/* ── Prose Overrides ───────────────────────────── */
+.prose {
+  --tw-prose-body: #a1a1aa;
+  --tw-prose-headings: #e4e4e7;
+  --tw-prose-links: #22d3ee;
+  --tw-prose-bold: #e4e4e7;
+  --tw-prose-code: #22d3ee;
+  --tw-prose-quotes: #a1a1aa;
+  --tw-prose-quote-borders: #22d3ee;
+  --tw-prose-hr: #27272a;
+  --tw-prose-th-borders: #27272a;
+  --tw-prose-td-borders: #27272a;
+}
+
+.prose > :first-child {
+  margin-top: 0;
+}
+
+.prose > :last-child {
+  margin-bottom: 0;
+}
+
+/* ── Layout Utilities ──────────────────────────── */
+.layout-container {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+/* ── Transitions ───────────────────────────────── */
+.transition-theme {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* ── Loading States ────────────────────────────── */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    #18181b 25%,
+    #27272a 50%,
+    #18181b 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s ease-in-out infinite;
+}
+
+/* ── Input Focus Ring ──────────────────────────── */
+input:focus, textarea:focus, select:focus {
+  outline: none;
+}
+
+/* ── Hide scrollbar but keep scroll ────────────── */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

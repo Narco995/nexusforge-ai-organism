@@ -1,0 +1,41 @@
+version: "3.9"
+
+services:
+  # ── PostgreSQL Database ─────────────────────────
+  postgres:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: nexusforge
+      POSTGRES_PASSWORD: nexusforge_secret
+      POSTGRES_DB: nexusforge
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nexusforge"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # ── NexusForge AI App ──────────────────────────
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: postgresql://nexusforge:nexusforge_secret@postgres:5432/nexusforge
+      NODE_ENV: production
+      NEXT_PUBLIC_APP_URL: http://localhost:3000
+    env_file:
+      - .env.local
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
